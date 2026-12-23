@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#060912">
+<title>Microverse • Causalidade-0</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--gold:#ffd591;--muted:#afbbcf;--line:#b6d1ff29;--panel:rgba(12,17,29,.92);--mono:'SFMono-Regular',Consolas,'Liberation Mono',monospace}
+body{margin:0;background:#050810;color:#f1f5ff;font:16px/1.5 Arial,Helvetica,sans-serif}button,input{font:inherit;color:inherit}button{border:0;background:none;cursor:pointer;transition:background .18s,color .18s,border-color .18s;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:hover{color:var(--gold)}button:disabled{cursor:default;opacity:.45}h1,h2,h3,p{margin:0}p{color:#c4cfe0;line-height:1.6}svg{width:20px;height:20px;flex-shrink:0;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-2}#frame{min-height:100svh;display:flex;flex-direction:column}header,footer,.row,.logo,nav,button,.stat>div,.stamp{display:flex;align-items:center}header,footer,.row,.stat>div{justify-content:space-between}
+header,footer{padding:0 clamp(22px,4.4vw,98px);background:#05081299;gap:10px}header{height:82px;border-bottom:1px solid var(--line)}.logo{gap:14px;font-size:18px;font-weight:700;letter-spacing:.22em}.logo svg{width:44px;height:44px;color:var(--gold);stroke-width:1.1}.logo small{font:11px var(--mono);color:var(--gold);letter-spacing:.17em;border-left:1px solid #ffffff40;padding:4px 0 4px 18px;margin-left:3px}nav{gap:10px}button{justify-content:center;gap:9px;padding:10px 12px;border-radius:9px;font-size:14px}.square{width:42px;height:42px;padding:0;color:#c5d2e6}.square:hover,.ghost:hover{background:#a2c7ff0e}.outline,.primary{border:1px solid #afc9ee40;padding:10px 16px;font-weight:500}.outline:hover{border-color:var(--gold);background:#ffd59109}.primary{color:#17120c;background:var(--gold);border-color:var(--gold);font-weight:600}.primary:hover{background:#ffebb7;color:#17120c}.wide{width:100%}
+main{display:grid;grid-template-columns:1.28fr 1fr;width:min(92%,1390px);margin:auto;align-items:center;gap:4vw;padding:42px 0 46px;flex:1}.world{position:relative;text-align:center;min-width:0}.view{position:relative;height:clamp(360px,min(53vh,38vw),610px);isolation:isolate;display:grid;place-items:center}#space{position:absolute;left:50%;top:50%;height:137%;width:auto;transform:translate(-50%,-50%);pointer-events:none;z-index:-1}.worldname{font-size:clamp(21px,2vw,31px);font-weight:400;letter-spacing:.21em;text-transform:uppercase;margin:0 auto 6px;padding-left:.21em;text-shadow:0 0 14px #000}.micro,.tag,.stamp{font:11px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:var(--muted)}.tag{color:var(--gold)}.stamp{justify-content:center;gap:12px;letter-spacing:.11em}.pip{height:6px;width:6px;border-radius:50%;background:#7fe2c0;box-shadow:0 0 12px #66fac7;display:inline-block}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(13px,2.1vw,33px);max-width:620px;margin:35px auto 0;padding:0 8px}.stat{color:var(--tone)}.stat>div{gap:7px;font-size:14px}.stat span{margin-right:auto;color:#d3dceb}.stat b{font:14px var(--mono)}.stat svg{width:17px;height:17px}.bar{height:3px;margin-top:11px;background:#d6ecff22;display:block;border-radius:9px;overflow:hidden}.bar i{display:block;width:var(--value);background:var(--tone);height:100%;transition:width .5s}
+#panel,dialog{background:linear-gradient(138deg,#121b2bed,#0a0e18f5 78%);border:1px solid #a0bad035;border-radius:21px;box-shadow:0 20px 90px #0004;backdrop-filter:blur(16px)}#panel{padding:clamp(24px,2.7vw,43px);width:100%;position:relative;min-width:0}#panel:focus{outline:none}#panel h1,dialog h2{font:400 clamp(32px,3vw,47px)/1.11 Georgia,serif;letter-spacing:-.035em;margin:22px 0 15px}.segments{display:flex;gap:5px}.segments i{width:20px;height:3px;background:#a3b3ca35;border-radius:10px}.segments i.on{background:var(--gold)}.kicker{display:flex;align-items:center;gap:10px;color:var(--gold)}.kicker svg{width:19px}.prompt{font-size:16px;margin-bottom:24px}.actions{display:grid;gap:10px}.choice{width:100%;justify-content:flex-start;gap:15px;padding:15px 17px;background:#c7d9ff08;border:1px solid #aec4ea32;border-radius:11px;text-align:left;font-size:15px;font-weight:500}.choice svg:first-child{color:var(--gold);width:21px;height:21px}.choice svg:last-child{margin-left:auto;width:16px;color:#99aac3}.choice:hover,.branch:hover{background:#ffcb7310;border-color:#ffcb7388}.ghost{color:var(--muted)}.small{font-size:13px}.actions .ghost{margin-top:3px}.actions .ghost svg{width:17px}.details{display:flex;gap:10px;align-items:flex-start;font-size:14px;padding:13px 0;color:#b3d6f6;border-top:1px solid var(--line)}.details svg{margin-top:2px}.details p{color:inherit}.branches{margin:15px 0 19px;padding-left:21px;position:relative;display:grid;gap:9px}.branch{position:relative;display:block;text-align:left;background:#bac9ff08;border:1px solid var(--line);padding:11px 13px;font-size:14px}.branch:before{content:"";position:absolute;left:-21px;width:20px;top:50%;height:1px;background:#607493}.branches:before{content:"";position:absolute;width:1px;left:0;top:12%;height:76%;background:#607493}.branch b{font:14px var(--mono);color:var(--gold)}.branch .bar{margin:7px 0;height:2px}.branch small{font-size:12px;color:#bfcde1}.branch:focus,.branch:hover{border-color:var(--gold)}.branch .row{gap:5px}.compact{display:flex;align-items:center;justify-content:space-between;gap:8px}.compact button{flex:1;padding:10px 6px}footer{border-top:1px solid var(--line);min-height:70px;color:#b8c8dc}footer button{padding:10px 0}footer nav{gap:26px}#seed{letter-spacing:.06em;font:13px var(--mono)}#seed svg{width:17px}#seed b{font-weight:400;color:#f1f4fc}
+dialog{color:inherit;padding:29px;width:min(94%,550px);max-height:89svh;background:#0e1523}dialog::backdrop{background:#030713cc;backdrop-filter:blur(7px)}dialog h2{font-size:32px;margin:13px 0 16px}dialog .row .square{margin:-10px -10px -10px 0}dialog p{font-size:15px;margin-bottom:14px}dialog h3{font-weight:600;font-size:16px;margin:22px 0 6px}dialog input{background:#050912;border:1px solid #96a7c750;width:100%;padding:12px;border-radius:8px;font:15px var(--mono);margin:6px 0 14px}.record{border-top:1px solid var(--line);padding:15px 0 5px}.record p{margin:6px 0}.record button{color:var(--gold);padding-left:0}table{width:100%;text-align:left;border-collapse:collapse;font:13px/2 var(--mono);margin:16px 0}td,th{border-bottom:1px solid var(--line);padding:3px 0}td:last-child,th:last-child{text-align:right}.dim{color:var(--muted)}#notice{font-size:14px;color:var(--gold);margin:8px 0}blockquote{margin:23px 0;border-left:2px solid var(--gold);padding-left:16px;font:italic 22px/1.4 Georgia,serif;color:#ffdfa9}.below{margin-top:14px}.center{margin:auto}.intro{animation:rise .35s both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}#frame{overflow:hidden}
+@media(max-width:1100px){main{gap:2vw;grid-template-columns:1.1fr 1fr}.stat>div{flex-wrap:wrap;gap:5px}.stat>div span{font-size:13px}.stat svg{display:none}.stats{gap:14px}.view{height:37vw}.choice{padding:13px}.prompt{font-size:15px}.segments i{width:15px}}
+@media(max-width:850px){header{height:65px;padding:0 4%}.logo{font-size:15px;gap:8px}.logo svg{width:34px}.logo small,header button span{display:none}nav{gap:4px}header .outline,header .square{width:37px;height:37px;padding:0}main{width:min(92%,560px);grid-template-columns:100%;padding:9px 0 23px;gap:23px}.view{height:clamp(194px,54vw,290px)}#space{height:137%}.worldname{font-size:18px}.stamp{font-size:10px;gap:8px}.stats{margin-top:20px;padding:0 4px;gap:16px}.stat>div{gap:3px}.stat b{font-size:12px}.stat>div span{font-size:12px}.stat .bar{margin-top:6px}#panel{padding:22px;border-radius:17px}#panel h1{font-size:32px;margin:15px 0 10px}.prompt{margin-bottom:18px}.choice{padding:13px 14px;gap:12px}.actions{gap:8px}footer{padding:10px 4%;flex-wrap:wrap;justify-content:center;gap:2px 16px}footer nav{gap:18px;justify-content:center;flex-wrap:wrap}footer button{font-size:13px}dialog{padding:23px}.branch{padding:10px}.micro,.tag{font-size:10px}}
+@media(max-width:390px){.logo{font-size:13px;letter-spacing:.16em}.stat>div{flex-direction:column}.stat>div span{margin:0}.stats{gap:9px}.view{height:174px}main{gap:19px}#panel{padding:18px}#panel h1{font-size:29px}.choice{font-size:14px}.segments i{width:12px}.compact button{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="frame">
+<header>
+<div class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13"/><ellipse cx="20" cy="20" rx="21" ry="6.5" transform="rotate(-36 20 20)"/><circle cx="20" cy="20" r="5" fill="currentColor"/><circle cx="30.6" cy="7" r="2.2" fill="currentColor"/></svg>MICROVERSE<small>CAUSALIDADE-0</small></div>
+<nav aria-label="Controles"><button class="square" id="sound" data-cmd="sound" title="Ativar som" aria-label="Ativar som"></button><button class="square" data-cmd="help" title="Como jogar" aria-label="Como jogar" data-icon="help"></button><button class="outline" data-cmd="share" aria-label="Compartilhar" data-icon="share"><span>Compartilhar</span></button></nav>
+</header>
+<main>
+<section class="world" aria-label="Estado do planeta">
+<div class="view"><canvas id="space" width="1200" height="1000" aria-hidden="true"></canvas></div>
+<h2 class="worldname" id="planet"></h2><div class="stamp" id="stamp"></div>
+<div id="stats" class="stats"></div>
+</section>
+<section id="panel" aria-live="polite" tabindex="-1"></section>
+</main>
+<footer><button id="seed" data-cmd="seed" title="Abrir outra realidade"></button><nav aria-label="Explorar"><button data-cmd="history" data-icon="tree">Linha do tempo</button><button data-cmd="lab" data-icon="atom">Laboratório</button></nav></footer>
+</div>
+<dialog aria-labelledby="dialogtitle" id="modal"><div class="row"><span class="tag">Microverse / Causalidade-0</span><button class="square" data-cmd="close" aria-label="Fechar" data-icon="close"></button></div><h2 id="dialogtitle"></h2><div id="detail"></div></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const shapes={
+help:'<circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8q-1 .4-1 2M12 17h.01"/>',
+share:'<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 10 6-3M9 14l6 3"/>',
+mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6"/>',
+sound:'<path d="M11 4 5 9H2v6h3l6 5zM15 8a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14"/>',
+close:'<path d="m6 6 12 12M6 18 18 6"/>',
+tree:'<path d="M5 5v14m0-4c0-7 14 0 14-10"/><circle cx="5" cy="4" r="2"/><circle cx="5" cy="20" r="2"/><circle cx="19" cy="4" r="2"/>',
+atom:'<ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(45 12 12)"/><ellipse cx="12" cy="12" rx="11" ry="4.2" transform="rotate(-45 12 12)"/><circle cx="12" cy="12" r="1" fill="currentColor"/>',
+seed:'<path d="M12 2 21 7v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/>',
+energy:'<path d="m13 2-10 12h8l-1 8 11-13h-9z"/>',
+stable:'<path d="M2 12h5l3-9 4 18 3-9h5"/>',
+book:'<path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/>',
+signal:'<circle cx="12" cy="12" r="2"/><path d="M8 7a6 6 0 0 0 0 10M16 7a6 6 0 0 1 0 10M5 4a10 10 0 0 0 0 16M19 4a10 10 0 0 1 0 16"/>',
+study:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6m-14-11h6m-3-3v6"/>',
+hide:'<path d="m3 3 18 18M10 5q7-1 12 7l-3 4M6 6 2 12q5 8 14 6M9 9a4 4 0 0 0 6 6"/>',
+destroy:'<path d="M2 12h20M4 8l-1-4 4 1m10 0 4-1-1 4M4 16l-1 4 4-1m10 0 4 1-1-4M12 2v5m0 10v5"/>',
+watch:'<path d="M2 12Q12-3 22 12 12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+next:'<path d="m9 6 6 6-6 6"/>',back:'<path d="m10 5-7 7 7 7M3 12h18"/>',reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>'
+};
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+shapes[k]+'</svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon)));
+$('sound').innerHTML=icon('mute');
+const clamp=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+function rng(s){return ()=>{s=(Math.imul(1664525,s)+1013904223)>>>0;return s/4294967296}}
+function hash(str){let h=2166136261;for(let c of str)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
+const randomSeed=()=>crypto.getRandomValues(new Uint32Array(1))[0].toString(16).padStart(8,'0').toUpperCase();
+// O relevo é calculado na superfície da esfera. As luzes seguem a costa e a energia disponível.
+function noiseField(seed){
+ const rand=rng(seed),field=Float32Array.from({length:65536},rand);
+ return function(x,y){
+ let ix=Math.floor(x),iy=Math.floor(y),a=x-ix,b=y-iy;
+ a*=a*(3-2*a);b*=b*(3-2*b);
+ let i=ix&255,j=(ix+1)&255,k=(iy&255)*256,l=((iy+1)&255)*256;
+ return (field[k+i]*(1-a)+field[k+j]*a)*(1-b)+(field[l+i]*(1-a)+field[l+j]*a)*b
+ }}
+function cloud(n,x,y,depth=6){
+ let a=.52,s=0;
+ for(let i=0;i<depth;i++){s+=n(x,y)*a;let t=x*1.72+y*1.13;x=t+13;y=y*1.72-(t-y*1.13)/1.72*1.13+21;a*=.5}
+ return s
+}
+function glow(c,x,y,r,color,alpha=1){
+ let g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba('+color+','+alpha+')');g.addColorStop(.22,'rgba('+color+','+alpha*.32+')');g.addColorStop(1,'rgba('+color+',0)');
+ c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2)
+}
+function sky(){
+ const can=$('sky'),c=can.getContext('2d'),w=can.width=innerWidth,h=can.height=innerHeight,rand=rng(231),n=noiseField(112);
+ const tex=document.createElement('canvas');tex.width=Math.ceil(w/3);tex.height=Math.ceil(h/3);
+ let ctx=tex.getContext('2d'),im=ctx.createImageData(tex.width,tex.height),d=im.data;
+ for(let i=0;i<d.length;i+=4){
+ let x=(i/4%tex.width)/tex.width,y=Math.floor(i/4/tex.width)/tex.height;
+ let f=cloud(n,x*4,y*5),v=Math.exp(-9*Math.abs(y+x*.72-.82+f*.48-.24))*Math.pow(f*1.7,3);
+ d[i]=4+v*18;d[i+1]=7+v*27;d[i+2]=15+v*51;d[i+3]=255
+ }
+ ctx.putImageData(im,0,0);c.drawImage(tex,0,0,w,h);
+ for(let i=0;i<w*h/400;i++){
+ let x=rand()*w,y=rand()*h,r=rand()**6,white=rand()>.13?'198,222,255':'255,212,153';
+ if(r>.94)glow(c,x,y,4+r*4,white,.28);
+ c.fillStyle='rgba('+white+','+(.11+rand()*.63)+')';c.beginPath();c.arc(x,y,.28+r*.87,0,7);c.fill()
+ }}
+let orbitCache,lastSeed,windowResize;
+function rebuildPlanet(){
+ const tex=document.createElement('canvas');tex.width=1200;tex.height=1000;
+ const c=tex.getContext('2d'),rand=rng(hash(seed)),n=noiseField(hash('map'+seed)),R=264,lights=[];
+ c.translate(600,500);
+ glow(c,-95,-90,490,'45,115,212',.55);
+ glow(c,115,70,400,'45,67,163',.22);
+ let halo=c.createRadialGradient(0,0,R-2,0,0,R+62);
+ halo.addColorStop(0,'#68bcffaf');halo.addColorStop(.1,'#307ade68');halo.addColorStop(1,'#12326500');
+ c.fillStyle=halo;c.fillRect(-350,-350,700,700);
+ function orbit(rx,ry,angle,start,end,style,width=1){
+ c.beginPath();c.ellipse(0,0,rx,ry,angle,start,end);c.strokeStyle=style;c.lineWidth=width;c.stroke()
+ }
+ orbit(331,331,0,0,7,'#a7d4ff51',1.1);
+ c.setLineDash([2,9]);orbit(364,364,0,0,7,'#b6d8ff71',2);c.setLineDash([]);
+ orbit(522,116,-.34,Math.PI,2*Math.PI,'#e3d0ad88',1.2);
+ orbit(492,107,-.34,Math.PI,2*Math.PI,'#bbd8ff52');
+ for(let a=0;a<360;a+=5){let ang=a*Math.PI/180,dist=331+(a%45===0?13:5);
+ c.beginPath();c.moveTo(331*Math.cos(ang),331*Math.sin(ang));c.lineTo(dist*Math.cos(ang),dist*Math.sin(ang));c.strokeStyle='#abd2f88a';c.lineWidth=1.5;c.stroke()}
+ let im=c.createImageData(2*R,2*R),d=im.data;
+ for(let y=-R;y<R;y++)for(let x=-R;x<R;x++){
+ let X=x/R,Y=y/R,z2=1-X*X-Y*Y;if(z2<=0)continue;
+ let z=Math.sqrt(z2),lat=Math.asin(Y),lon=Math.atan2(X,z),u=lon*3.2+9,v=lat*3.2+8;
+ let warp=n(u*1.3,v*1.3),terrain=cloud(n,u+warp,v+warp*.6,8),coast=terrain-.48;
+ let height=Math.max(0,coast),grain=rand(),land=coast>0;
+ let light=-.68*X-.715*Y-.175*z,day=clamp(light*1.35+.12,0,1),sun=day**.62;
+ let atmosphere=(1-z)**3,swirl=cloud(n,u*1.63+warp*1.8+23,v*2.6+terrain*2,7);
+ let mist=clamp((swirl-.43)*3.1,0,1)**1.6;
+ let bright=land?.45+height*1.5+n(u*42,v*42)*.36:.07+terrain*.5;
+ let l=(bright+mist*1.3)*sun*(.82+.27*grain),rim=atmosphere*(.085+day*1.8),f=4*((y+R)*2*R+x+R);
+ d[f]=3+l*(land?100:72)+rim*160+mist*5;d[f+1]=8+l*(land?144:151)+rim*226+mist*10;d[f+2]=19+l*(land?173:235)+rim*285+mist*18+sun*32;
+ d[f+3]=255;
+ let city=n(u*12,v*12)*.38+n(u*5,v*5)*.32+n(u*65,v*65)*.3;
+ if(coast>-.012&&coast<.119&&light<.11&&city>.56&&rand()<.42)lights.push([x,y,rand()**2*(.8+city)*Math.max(.2,1-2*mist)]);
+ }
+ let sphere=document.createElement('canvas');sphere.width=sphere.height=R*2;sphere.getContext('2d').putImageData(im,0,0);c.drawImage(sphere,-R,-R);
+ c.save();c.globalCompositeOperation='lighter';glow(c,-188,-184,142,'81,160,255',.68);glow(c,-188,-184,45,'176,222,255',.93);c.restore();
+ orbit(522,116,-.34,0,Math.PI,'#e6d3b49e',1.3);orbit(492,107,-.34,0,Math.PI,'#c1daf950');
+ for(let [x,y] of [[-331,0],[0,-331],[331,0],[0,331]]){c.fillStyle='#9cbed7';c.fillRect(x-3,y-3,6,6)}
+ const cityLayer=document.createElement('canvas');cityLayer.width=1200;cityLayer.height=1000;
+ const g=cityLayer.getContext('2d');g.translate(600,500);g.globalCompositeOperation='lighter';
+ for(let [x,y,t] of lights){if(t>.65)glow(g,x,y,t*6,'255,136,42',.37);g.fillStyle='rgba(255,191,99,'+Math.min(t,.94)+')';g.fillRect(x,y,1.65*t+.35,1.55*t+.35)}
+ orbitCache={tex,cityLayer};lastSeed=seed
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let tick=0;
+function paint(t=0){
+ if(!orbitCache)return;
+ let c=$('space').getContext('2d');c.clearRect(0,0,1200,1000);c.drawImage(orbitCache.tex,0,0);
+ c.save();c.globalCompositeOperation='lighter';c.globalAlpha=clamp(state[0]/70,0,1);c.drawImage(orbitCache.cityLayer,0,0);c.restore();
+ c.save();c.translate(600,500);c.rotate(-.34);
+ let a=t*.000078+2.46,x=522*Math.cos(a),y=116*Math.sin(a);
+ if(Math.sin(a)>0||Math.abs(x)>265){glow(c,x,y,35,'255,187,89',.7);c.beginPath();c.arc(x,y,6,0,7);c.fillStyle='#ffdf9b';c.fill()}
+ c.restore();c.save();c.translate(600,500);
+ let an=-.81+t*.000035;x=331*Math.cos(an);y=331*Math.sin(an);
+ let moon=c.createRadialGradient(x-18,y-16,0,x,y,29);moon.addColorStop(0,'#ddedff');moon.addColorStop(.3,'#8196af');moon.addColorStop(.75,'#233147');moon.addColorStop(1,'#0b1021');
+ c.fillStyle=moon;c.beginPath();c.arc(x,y,27,0,7);c.fill();
+ let px=112,py=-49;glow(c,px,py,48,'255,171,59',.82);c.strokeStyle='#ffe6a7';c.lineWidth=2;
+ c.beginPath();c.arc(px,py,14,0,7);c.stroke();c.beginPath();c.arc(px,py,5,0,7);c.fillStyle='#ffebb4';c.fill();
+ c.globalAlpha=.85-(t%2600)/3200;c.beginPath();c.arc(px,py,18+(t%2600)/65,0,7);c.stroke();c.restore()
+}
+function animate(t){if(!reduced.matches&&t-tick>50&&!document.hidden&&!$('modal').open){tick=t;paint(t)}requestAnimationFrame(animate)}
+addEventListener('resize',()=>{clearTimeout(windowResize);windowResize=setTimeout(sky,130)});
+// Estado em pontos percentuais: energia, estabilidade, conhecimento, autonomia e percepção do observador.
+const labels=['Energia','Estabilidade','Conhecimento','Autonomia','Percepção'];
+const eras=[
+ ['O primeiro sinal','Dentro de uma bateria, uma civilização descobriu um pulso de energia que se repete a cada 17 segundos. Pela primeira vez, o pulso respondeu.',['Estudar o sinal','Usar a energia','Ocultar a descoberta','Destruir a fonte']],
+ ['Dezessete segundos','Relógios de três cidades pararam ao mesmo tempo. Quando voltaram a funcionar, havia dezessete segundos a mais nas gravações.',['Comparar as gravações','Alimentar os relógios','Restringir os arquivos','Apagar o intervalo']],
+ ['O mapa do céu','Crianças de ilhas distantes desenharam a mesma constelação. As estrelas formam o contorno de uma bateria.',['Decifrar o mapa','Construir um transmissor','Manter o mapa em segredo','Desmontar as antenas']],
+ ['O lado de fora','Uma equipe propôs um teste. Se o mundo tiver um observador, acender as cidades em sequência pode chamar sua atenção.',['Acompanhar o teste','Amplificar as luzes','Desviar o sinal','Interromper o teste']],
+ ['Uma segunda criação','Engenheiros encontram um universo minúsculo numa célula de energia. Há sinais de vida na superfície de um único planeta.',['Escutar o planeta','Fornecer energia','Isolar os dois mundos','Desligar a conexão']]
+];
+const outcomes=[
+ [['O padrão se repete','Os laboratórios sincronizam os relógios com o pulso.'],['A noite se ilumina','As lâmpadas desenham uma onda de luz ao redor do planeta.'],['Uma voz no ruído','Uma criança ouve a própria voz dezessete segundos antes de falar.'],['Uma cidade em silêncio','Uma descarga apaga a capital por um inverno inteiro.']],
+ [['Um tempo comum','As cidades adotam um relógio mecânico e voltam a negociar.'],['A reserva de tempo','As usinas capturam parte da energia do intervalo.'],['A memória de amanhã','O arquivo contém a ata de uma reunião que ainda vai acontecer.'],['Calendários rivais','Duas gerações reivindicam o mesmo ano de nascimento.']],
+ [['O atlas das ilhas','Navegadores unem as ilhas com rotas traçadas pelas crianças.'],['O farol orbital','Os portos agora captam energia do céu.'],['O contorno da cela','A borda do mapa coincide com os terminais da bateria.'],['O céu se divide','Duas regiões passam a enxergar estrelas diferentes.']],
+ [['Um acordo no escuro','As cidades votam em conjunto pela primeira vez.'],['Uma aurora artificial','As lâmpadas alimentam uma rede de energia sem fronteiras.'],['O olhar de volta','A equipe aponta os instrumentos para quem controla as luzes.'],['A grande vigília','As cidades consomem suas reservas à espera de uma resposta.']],
+ [['A primeira embaixada','Duas civilizações concordam em respeitar o silêncio uma da outra.'],['Uma estrela emprestada','As usinas sustentam o primeiro amanhecer do novo mundo.'],['O terceiro observador','Do universo menor chega uma descrição precisa de quem está olhando a tela.'],['Um elo partido','O planeta interno desaparece dos instrumentos. Ninguém sabe se ele sobreviveu.']]
+];
+const icons=['study','energy','hide','destroy','watch'];
+const effects=[[-6,1,14,1,7],[17,-9,3,-4,10],[-1,8,-3,-11,2],[-10,5,-6,3,-5],[-3,0,2,8,4]];
+const variations=[[2,9,1,5,1],[9,-5,6,-2,6],[-3,-6,13,2,18],[-16,-19,3,-5,7]];
+const groups=[
+ ['Os engenheiros recuperaram duas usinas.',[10,-2,0,0,1]],
+ ['O conselho suspendeu os testes mais instáveis.',[-2,9,0,-2,0]],
+ ['Os cientistas abriram seus cadernos à população.',[-3,0,7,2,3]],
+ ['Os dissidentes fundaram uma assembleia independente.',[0,-2,2,10,0]],
+ ['Os exploradores lançaram uma sonda para além da atmosfera.',[-5,0,6,1,8]],
+ ['Os filósofos criaram um código de conduta para o contato externo.',[0,4,1,4,2]]
+];
+let seed,initial,state,log,code,pending,planet,age,observations;
+const bytes=n=>n.toString(2).padStart(2,'0');
+const apply=(s,v)=>s.map((a,i)=>clamp(a+v[i]));
+const act=(i,a)=>a===4?'Não interferir':eras[i][2][a];
+const end=s=>s[0]<=0||s[1]<=0;
+const percentage=p=>(100*p).toFixed(1).replace('.',',')+'%';
+function civilization(s,h){
+ const r=rng(hash(h+'civ')),scores=[77-s[0],88-s[1],60-s[2],70-s[3],s[2]*.38+s[0]*.12-9,s[4]*.45];
+ const priority=scores.map(x=>x+22*r());return groups[priority.indexOf(Math.max(...priority))]
+}
+// |00> → RY(a) no primeiro qubit → CNOT → RY(b) no segundo.
+// A ordem dos índices é q0 q1. As quatro amplitudes são reais neste circuito.
+function circuit(risk,divergence){
+ const a=2*Math.asin(Math.sqrt(risk)),b=2*Math.asin(Math.sqrt(divergence));
+ const ca=Math.cos(a/2),sa=Math.sin(a/2),cb=Math.cos(b/2),sb=Math.sin(b/2);
+ const amplitudes=[ca*cb,ca*sb,-sa*sb,sa*cb];
+ return {a,b,probs:amplitudes.map(x=>x*x)}
+}
+function sample(probs,r){
+ let y=r();for(let i=0;i<3;i++){y-=probs[i];if(y<0)return i}return 3
+}
+function analyze(a){
+ let i=log.length,h=seed+'A'+code+a,base=apply(state,effects[a]),group=civilization(base,h),s=apply(base,group[1]);
+ const risk=clamp(.14+(100-s[1])*.004+s[4]*.002+[0,.15,-.06,.025,-.025][a],.06,.88);
+ const divergence=clamp(.17+s[2]*.004+[.12,.07,-.09,-.05,.03][a],.10,.85);
+ const q=circuit(risk,divergence),r=rng(hash(h)),counts=[0,0,0,0];
+ for(let k=0;k<2048;k++)counts[sample(q.probs,r)]++;
+ let paths=variations.map((v,k)=>({s:apply(s,v),title:outcomes[i][k][0],story:outcomes[i][k][1],p:q.probs[k]}));
+ return {a,i,before:state,group,paths,q,counts,draw:sample(q.probs,r)}
+}
+function commit(p,k){
+ state=p.paths[k].s;log.push({...p,k});code+=''+p.a+k;observations+=p.a!==4?1:0;pending=null
+}
+function start(id,route=''){
+ seed=id;let r=rng(hash(seed));planet=['Aurélia','Névia','Elyra','Véspera','Íria','Tália','Calíope','Oriana'][Math.floor(r()*8)];
+ age=11000+Math.floor(r()*3500);initial=[61+Math.floor(r()*14),73+Math.floor(r()*13),19+Math.floor(r()*14),62+Math.floor(r()*14),3];state=initial;
+ log=[];pending=null;code='';observations=0;
+ for(let i=0;i<route.length&&!end(state);i+=2)commit(analyze(+route[i]),+route[i+1]);
+ if(lastSeed!==seed)rebuildPlanet();render(false)
+}
+function ending(){
+ let [e,s,k,u,w]=state;
+ if(e===0)return ['A última lâmpada','As reservas chegaram a zero. O último operador deixou o interruptor ligado, para que a cidade acenda se a energia voltar.','Se ainda está aí, deixe uma luz acesa.'];
+ if(s===0)return ['O tempo se parte','A estabilidade chegou a zero. As cidades continuam existindo, mas já não compartilham o mesmo presente.','Recebemos sua resposta antes de pedir ajuda.'];
+ if(w>=65&&observations>0)return ['O outro lado do vidro','A civilização mediu a mudança causada pela sua presença e deduziu a presença de um observador. Uma mensagem atravessa a bateria.','Nós sabemos que você nos observa. Quem está observando você?'];
+ if(u<38)return ['A paz dos arquivos','O conselho guardou todas as descobertas sob sigilo. Os cidadãos sobrevivem sem poder escolher o destino do próprio mundo.','Quem decidiu o que podíamos saber?'];
+ if(observations===0&&w>=65)return ['A testemunha silenciosa','Mesmo sem interferir, você alterou a luz do céu em cada visita. Cinco registros permitiram aos habitantes localizar o observador.','Se já consegue nos ouvir, por que nunca respondeu?'];
+ if(observations===0)return ['Um mundo por si só','As cidades resolveram cada crise por conta própria. No arquivo de sua história, você aparece como cinco breves perturbações no céu.','Por um instante, pensamos que havia alguém lá fora.'];
+ if(k>=80&&log.at(-1).k!==3)return ['Um céu dentro do outro','A civilização aprendeu a observar o mundo menor. Seus primeiros pesquisadores agora enfrentam o mesmo dilema que você.','Podemos ajudá-los. Temos esse direito?'];
+ if(s<34||e<30)return ['Sobrevivência por um fio','As cidades sobreviveram, mas dependem de turnos de racionamento. Uma geração inteira cresceu sem ver as ruas iluminadas.','O que tivemos de perder para chegar até aqui?'];
+ return ['A era da escolha','Os habitantes preservaram seu mundo. A assembleia acaba de votar pelo fim das experiências externas.','Obrigado por nos trazer até aqui. Agora podemos seguir sozinhos.']
+}
+function delta(s,b,limit=5){
+ return s.map((v,i)=>[labels[i],v-b[i]]).filter(x=>x[1]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,limit).map(([l,x])=>l+' '+(x>0?'+':'')+x).join(' · ')||'Sem alteração'
+}
+function story(i){
+ if(i===0)return 'Numa bateria, os habitantes de '+planet+' detectaram um pulso a cada 17 segundos. Hoje, ele respondeu.';
+ if(i===3&&state[4]>44&&observations>0)return 'Eles contam as suas intervenções. Agora, querem acender as cidades em sequência para testar se você responde.';
+ if(i===4&&state[4]>=65)return '“Sabemos que está aí.” A frase chega de um pequeno universo que os habitantes encontraram dentro da própria bateria. A quem ela se dirige?';
+ return eras[i][1]
+}
+function btn(cmd,label,style='outline',ic=''){return '<button class="'+style+'" data-cmd="'+cmd+'">'+(ic?icon(ic):'')+label+'</button>'}
+function badge(i,name,ic){return '<div class="row"><div class="tag kicker">'+icon(ic)+name+'</div><div class="segments" aria-label="Etapa '+Math.min(i+1,5)+' de 5">'+[0,1,2,3,4].map(x=>'<i class="'+(x<=i?'on':'')+'"></i>').join('')+'</div></div>'}
+function bar(v,tone){return '<div class="bar" style="--tone:'+tone+';--value:'+v+'%"><i></i></div>'}
+function render(focus=true){
+ const i=log.length,done=i>=5||end(state),panel=$('panel');
+ $('seed').innerHTML=icon('seed')+'Realidade <b>'+seed+'</b>'+icon('next');
+ $('planet').textContent=planet;
+ $('stamp').innerHTML='<span class="pip" style="'+(end(state)?'background:#ff9585':'')+'"></span>Ciclo '+(age+i*137).toLocaleString('pt-BR')+' <span>·</span> '+(end(state)?'Sinal perdido':state[4]>=65?'Observador detectado':state[4]>=35?'Contato suspeito':'Observador oculto');
+ $('stats').innerHTML=['#ffcf84','#78ccff','#c4acff'].map((color,j)=>'<div class="stat" style="--tone:'+color+'"><div>'+icon(['energy','stable','book'][j])+'<span>'+labels[j]+'</span><b>'+state[j]+'%</b></div>'+bar(state[j],color)+'</div>').join('');
+ let html='';
+ if(pending){
+ const p=pending;
+ html=badge(i,'Observatório','tree')+'<h1>Futuros possíveis</h1><p class="small">Você escolheu <strong>'+act(i,p.a).toLowerCase()+'</strong>. '+p.group[0]+' Escolha um futuro ou deixe o circuito sortear.</p><div class="branches">'+p.paths.map((path,j)=>'<button class="branch" data-cmd="path'+j+'"><span class="row">'+path.title+'<b>'+percentage(path.p)+'</b></span>'+bar(100*path.p,['#81d7f3','#ffd591','#ceb0ff','#fb9d8b'][j])+'<small>'+(end(path.s)?'Colapso · ':'')+delta(path.s,state,2)+'</small></button>').join('')+'</div><div class="compact">'+btn('back','Voltar','ghost','back')+btn('draw','Sortear futuro','primary','atom')+'</div>';
+ }else if(done){
+ let [title,body,quote]=ending(),p=log[i-1];
+ html=badge(i-1,'Relatório final','book')+'<h1>'+title+'</h1><p class="prompt">'+p.paths[p.k].story+' '+body+'</p><blockquote>“'+quote+'”</blockquote><div class="details">'+icon('watch')+'<p>'+observations+' intervenções em '+i+' etapas. Autonomia final de '+state[3]+'%.</p></div><div class="actions below">'+btn('history','Rever as decisões','primary','tree')+btn('retry','Repetir esta realidade','outline','reset')+btn('new','Gerar outro mundo','ghost','seed')+'</div>';
+ }else{
+ html=badge(i,'Evento 0'+(i+1)+' / 05','signal')+'<h1>'+eras[i][0]+'</h1>';
+ if(i){let p=log[i-1];html+='<div class="details">'+icon('stable')+'<p>'+p.paths[p.k].story+'</p></div>'}
+ html+='<p class="prompt">'+story(i)+'</p><div class="actions">'+eras[i][2].map((title,j)=>btn('act'+j,title+icon('next'),'choice',icons[j])).join('')+btn('act4','Apenas observar','ghost wide','watch')+'</div>';
+ }
+ panel.innerHTML='<div class="intro">'+html+'</div>';paint(tick);
+ if(focus){panel.focus({preventScroll:true});if(innerWidth<=850)panel.scrollIntoView({block:'nearest'})}
+ try{history.replaceState(null,'','#v1-'+seed+'-'+code)}catch{}
+}
+function show(title,content){
+ $('dialogtitle').textContent=title;$('detail').innerHTML=content;
+ if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0
+}
+function summary(p){
+ let path=p.paths[p.k];
+ return '<div class="record"><div class="tag">0'+(p.i+1)+' · '+act(p.i,p.a)+'</div><p><strong>'+path.title+'</strong> · '+percentage(path.p)+'</p><p class="small">'+p.group[0]+' '+path.story+'</p><p class="small">'+delta(path.s,p.before)+'</p>'+btn('return'+p.i,'Explorar de novo a partir daqui','ghost','back')+'</div>'
+}
+function timeline(){
+ show('Linha do tempo','<p>'+planet+' · '+observations+' intervenções · '+(log.length-observations)+' observações sem intervenção.</p>'+(log.length?'<p class="small">Voltar a uma etapa substitui o caminho atual. Use Compartilhar para guardar o código antes de voltar.</p>'+log.map(summary).join(''):'<p>Você está no primeiro evento. Escolha uma ação e siga um dos futuros para registrar a história deste mundo.</p>')+(pending?'<p>Há uma decisão em aberto no observatório.</p>':''))
+}
+function lab(){
+ let p=pending||log.at(-1)||analyze(0),best=f=>p.paths.reduce((a,b)=>f(b)>f(a)?b:a);
+ show('Laboratório','<p class="tag">Simulador local · 2 qubits · 2.048 medições</p><p>'+(pending?'Decisão em análise':log.length?'Última decisão':'Exemplo antes da primeira decisão')+' · '+act(p.i,p.a)+'</p><p class="small">Rotação RY de '+p.q.a.toFixed(3)+' rad no primeiro qubit, CNOT e rotação RY de '+p.q.b.toFixed(3)+' rad no segundo. A primeira rotação reflete o risco do mundo. A segunda incorpora a ação e o conhecimento.</p><table><thead><tr><th>Estado</th><th>Teoria</th><th>Contagem</th><th>Frequência</th></tr></thead><tbody>'+p.paths.map((path,j)=>'<tr><td>'+bytes(j)+'</td><td>'+percentage(path.p)+'</td><td>'+p.counts[j]+'</td><td>'+percentage(p.counts[j]/2048)+'</td></tr>').join('')+'</tbody></table><p class="small">'+p.paths.map((x,j)=>bytes(j)+' · '+x.title).join('<br>')+'</p><h3>Como comparar os caminhos</h3><p>Mais provável · '+best(x=>x.p).title+'<br>Mais estável · '+best(x=>x.s[1]).title+'<br>Maior autonomia · '+best(x=>x.s[3]).title+'</p><p class="small">Em caso de empate, aparece o primeiro caminho. O sorteio usa uma nova amostra da distribuição teórica. O código da sessão permite reproduzir o resultado.</p><h3>Estado atual</h3><p>'+labels.map((l,i)=>l+' '+state[i]+'%').join(' · ')+'</p><p class="small">Cálculo clássico de amplitudes no navegador. Os acontecimentos são ficção. Não há execução em hardware quântico nem previsão de eventos reais.</p>')
+}
+const routePattern=/^v1-([A-F0-9]{8})-((?:[0-4][0-3]){0,5})$/i;
+const session=()=>'v1-'+seed+'-'+code;
+function Share(){
+ let web=/^https?:$/.test(location.protocol);
+ show('Compartilhar realidade','<p>'+(web?'Este link abre a mesma realidade com as decisões e os futuros já confirmados.':'Para abrir a mesma sessão em outra cópia do jogo, escolha Realidade e cole o código abaixo.')+'</p>'+(pending?'<p class="small">A escolha em aberto ainda não faz parte do histórico.</p>':'')+'<label class="micro" for="copy">'+(web?'Link da sessão':'Código da sessão')+'</label><input id="copy" readonly>'+btn('copy',web?'Copiar link':'Copiar código','primary wide','share')+'<div id="notice" role="status"></div>');
+ $('copy').value=web?location.href.split('#')[0]+'#'+session():session()
+}
+function chooser(){
+ show('Abrir realidade','<p>Informe os oito dígitos da realidade ou o código completo da sessão. Ao abrir outro mundo, você deixa o caminho atual.</p><form id="openWorld"><label class="micro" for="entry">Realidade ou sessão</label><input id="entry" required maxlength="1500" value="'+seed+'" autocomplete="off" spellcheck="false"><button class="primary wide" type="submit">Abrir realidade</button><div id="notice" role="alert"></div></form>'+btn('new','Gerar outro mundo','outline wide','seed'));
+ $('openWorld').onsubmit=e=>{
+ e.preventDefault();let val=$('entry').value.trim().split('#').at(-1),m=routePattern.exec(val);
+ if(!m&&!/^[a-f\d]{8}$/i.test(val)){$('notice').textContent='Confira o código. Exemplo de realidade válida: 7F3A91C2.';return}
+ $('modal').close();start((m?m[1]:val).toUpperCase(),m?m[2]:'');window.scrollTo(0,0)
+ }
+}
+let audio,sound=false;
+function ping(f=320){
+ if(!audio||!sound)return;
+ const o=audio.createOscillator(),v=audio.createGain(),t=audio.currentTime;
+ o.frequency.value=f;o.frequency.exponentialRampToValueAtTime(f*.74,t+.28);v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.055,t+.015);v.gain.exponentialRampToValueAtTime(.0001,t+.53);
+ o.connect(v).connect(audio.destination);o.start();o.stop(t+.56)
+}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button[data-cmd]');if(!b)return;
+ let cmd=b.dataset.cmd,j=Number(cmd.at(-1));if(cmd!=='sound')ping(cmd.startsWith('path')?580:305);
+ if(cmd==='sound'){
+ try{audio??=new (window.AudioContext||window.webkitAudioContext)();await audio.resume();sound=!sound;$('sound').innerHTML=icon(sound?'sound':'mute');$('sound').title=sound?'Desativar som':'Ativar som';$('sound').setAttribute('aria-label',$('sound').title);ping(480)}catch{show('Áudio indisponível','<p>O navegador não conseguiu ativar o áudio. Você pode continuar sem som.</p>')}return
+ }
+ if(cmd==='close')return $('modal').close();
+ if(cmd==='help')return show('Como jogar','<p>Você observa uma civilização dentro de uma bateria. Em cinco eventos, tente manter a energia e a estabilidade acima de zero. Se qualquer uma delas acabar, a realidade entra em colapso.</p><h3>Escolha uma intervenção</h3><p>Investigar custa energia. Usar a fonte gera energia e traz risco. Ocultar uma descoberta afeta a autonomia. Apenas observar dá mais espaço aos habitantes. Mesmo assim, sua presença deixa vestígios.</p><h3>Explore um futuro</h3><p>Um grupo local age por conta própria a cada rodada. Escolha uma das quatro ramificações ou sorteie o resultado de acordo com as probabilidades. Os números com sinal indicam as duas maiores mudanças em pontos percentuais.</p><h3>Volte no tempo</h3><p>Use a linha do tempo para experimentar outra decisão. Em Laboratório, confira os cálculos e a percepção do observador. Com 65% de percepção, os habitantes já conseguem detectar você.</p><p class="small">Simulação fictícia local, sem envio de dados pelo jogo. O código compartilhado inclui a realidade e suas escolhas. O áudio é opcional.</p>');
+ if(cmd==='share')return Share();
+ if(cmd==='copy'){
+ $('copy').select();let ok=false;
+ try{await navigator.clipboard.writeText($('copy').value);ok=true}catch{try{ok=document.execCommand('copy')}catch{}}
+ if($('notice'))$('notice').textContent=ok?'Copiado.':'Selecione o texto e use a opção Copiar do navegador.';return
+ }
+ if(cmd==='seed')return chooser();
+ if(cmd==='history')return timeline();
+ if(cmd==='lab')return lab();
+ if(cmd==='new'||cmd==='retry'||cmd.startsWith('return')){
+ $('modal').close();start(cmd==='new'?randomSeed():seed,cmd.startsWith('return')?code.slice(0,j*2):'');window.scrollTo(0,0);return
+ }
+ if(cmd.startsWith('act'))pending=analyze(j);
+ if(cmd==='back')pending=null;
+ if(pending&&(cmd==='draw'||cmd.startsWith('path')))commit(pending,cmd==='draw'?pending.draw:j);
+ render()
+});
+const initialRoute=location.hash.slice(1).match(routePattern);
+sky();start(initialRoute?initialRoute[1].toUpperCase():randomSeed(),initialRoute?initialRoute[2]:'');requestAnimationFrame(animate);
+</script>
+</body>
+</html>
