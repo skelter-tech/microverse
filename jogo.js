@@ -7,12 +7,12 @@ const plate=['aurora','relogio','cosmos','pilha'].map(n=>{let i=new Image();i.sr
 let width,height,unit,W,H,dpr;
 const ground=575,extent=3230;
 function resize(){
- width=innerWidth;height=innerHeight;dpr=min(2,devicePixelRatio,Math.sqrt(3000000/(width*height)));
+ width=innerWidth;height=innerHeight;dpr=min(2,devicePixelRatio,Math.sqrt(2100000/(width*height)));
  canvas.width=round(width*dpr);canvas.height=round(height*dpr);
  H=width/height<.91?892:760;unit=height/H;W=width/unit;
 }
 resize();addEventListener('resize',resize);
-let time=0,old=0,scene='home',cam=0,focused=false,ambient=0,world=0,task=0,phase=0,lock=0;
+let sceneStart=0,time=0,old=0,scene='home',cam=0,focused=false,ambient=0,world=0,task=0,phase=0,lock=0;
 let hero={x:300,y:0,vx:0,vy:0,dir:1,stride:0},input={},aim=null,found=[],bonus=[],packed=[],choice=-1,done=[],meter=0,tune=[],sing=0,lastSave=0,heard=false;
 let audio,muted=true,volume,hold=0,auto=false;
 const key='mv:greve:2';
@@ -376,7 +376,7 @@ function update(dt){
  if(time>ambient){ambient=time+3+Math.random()*3;sound(world?195:83,2,.025,world?260:68);if(Math.random()<.75)sound(world?510:320,1.4,.018,world?497:103,'sine',.3)}
 }
 function visible(next){
- scene=next;$('cover').hidden=scene!=='home';$('playUI').hidden=scene!=='city';$('ending').hidden=scene!=='end';$('skip').hidden=scene!=='travel';$('pause').hidden=scene!=='city';$('tools').hidden=scene==='end'||scene==='travel'||scene==='outro';resetKeys();muteLine()
+ scene=next;sceneStart=performance.now();$('cover').hidden=scene!=='home';$('playUI').hidden=scene!=='city';$('ending').hidden=scene!=='end';$('skip').hidden=scene!=='travel';$('pause').hidden=scene!=='city';$('tools').hidden=scene==='end'||scene==='travel'||scene==='outro';resetKeys();muteLine()
 }
 function travel(n,next){
  world=n;task=next;phase=0;visible('travel');sound(80,1.9,.115,950,'triangle');sound(705,2,.04,40,'sine',1.24)
@@ -479,19 +479,19 @@ addEventListener('keydown',e=>{
  if((e.code==='KeyE'||e.code==='Enter')&&!e.repeat&&!(e.code==='Enter'&&document.activeElement?.tagName==='BUTTON')){e.preventDefault();interact()}
 });
 addEventListener('keyup',e=>{if(keys[e.code])input[keys[e.code]]=false});
-addEventListener('blur',resetKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();resetKeys();if(audio)audio.suspend()}else if(audio&&!muted)audio.resume()});
+addEventListener('blur',resetKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden){save();resetKeys();if(audio)audio.suspend()}else{old=performance.now();if(audio&&!muted)audio.resume()}});
 addEventListener('pagehide',save);
 function draw(now){
- let dt=min(.046,(now-old)/1000||0);old=now;
+ let dt=clamp((now-old)/1000||0,0,.18);old=now;
  if(!focused){
  time+=dt;c.setTransform(dpr,0,0,dpr,0,0);c.lineCap=c.lineJoin='round';c.clearRect(0,0,width,height);
  if(scene==='home')starfield();
  else if(scene==='travel'){
- phase+=dt*(low?6:1);voyage();if(phase>=3.8)land()
+ phase=(performance.now()-sceneStart)*.001*(low?6:1);if(phase>=3.8){land();c.scale(unit,unit);drawScene()}else voyage()
  }else{
  c.scale(unit,unit);
- if(scene==='city'){update(dt);drawScene()}
- else if(scene==='outro'){phase+=dt*(low?2.8:1);outro()}
+ if(scene==='city'){let n=max(1,Math.ceil(dt*40));for(let i=0;i<n;i++)update(dt/n);drawScene()}
+ else if(scene==='outro'){phase=(performance.now()-sceneStart)*.001*(low?2.8:1);outro()}
  else drawScene()
  }
  }
