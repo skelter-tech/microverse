@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>Microverse • O Oráculo</title>
+<meta name="theme-color" content="#0c0b33">
+<meta name="description" content="Um safari por dentro de uma pilha até o Oráculo, que confere planilhas e textos no seu próprio computador.">
+<link rel="stylesheet" href="oraculo.css">
+<script defer src="desenho.js"></script>
+<script defer src="../nave/cidade.js"></script>
+<script defer src="viagem.js"></script>
+<script defer src="oraculo.js"></script>
+</head>
+<body class="capa">
+<canvas id="tela" aria-label="A cidade dentro da pilha, vista do jipe"></canvas>
+<div id="fala" hidden><b id="fNome"></b><span id="fTexto"></span></div>
+
+<div id="passeio">
+ <div id="guia" aria-live="polite"><b id="gTit"></b><p id="gTxt"></p></div>
+ <div id="rota" aria-hidden="true"><i id="rCarro"></i></div>
+ <div class="acoes"><button id="bParar">Parar o jipe</button><button id="bPular">Ir direto à bateria</button></div>
+</div>
+
+<main id="capa">
+ <h1>Microverse<em>O Oráculo</em></h1>
+ <p>Um safari por dentro de uma pilha. Quem mora lá trabalha, conversa e observa você passar. No fim da rua fica a bateria, e dentro dela o Oráculo.</p>
+ <button class="grande" id="bEmbarcar">Subir no jipe</button>
+ <button class="simples" id="bDireto">Ir direto ao Oráculo</button>
+ <p class="nota">O jipe anda sozinho. Mova o mouse ou arraste o dedo para olhar, e clique em um morador para ouvi-lo.</p>
+</main>
+
+<section id="oraculo" aria-label="O Oráculo" hidden>
+ <header><h2>O Oráculo</h2><button class="simples" id="bVoltar">Voltar ao passeio</button></header>
+
+ <div id="entrada">
+  <p class="abre">Entregue uma planilha ou um texto. Eu refaço as contas, mostro a prova de cada erro e digo o que não consegui conferir.</p>
+  <label id="solte" for="arquivo"><b>Solte o arquivo aqui</b><span>ou clique para escolher. Excel, CSV, JSON, Word ou texto, até 60 MB.</span></label>
+  <input type="file" id="arquivo" accept=".xlsx,.xlsm,.csv,.tsv,.json,.docx,.txt,.md">
+  <label for="texto">Ou cole aqui</label>
+  <textarea id="texto" rows="5" placeholder="Células copiadas do Excel, um orçamento, um contrato…"></textarea>
+  <div class="acoes"><button class="grande" id="bTexto">Analisar o que colei</button><button class="simples" id="bExemplo">Ver com um exemplo</button></div>
+  <p id="falha" role="alert" hidden></p>
+  <p class="nota">Tudo é calculado neste computador. O arquivo não é enviado para lugar nenhum.</p>
+ </div>
+
+ <div id="pensando" hidden role="status"><b id="pTxt"></b><div class="barra"><i id="pBarra"></i></div><button class="simples" id="bCancelar">Cancelar</button></div>
+
+ <div id="visao" hidden>
+  <div id="cabeca"><div><h3 id="vNome"></h3><p id="vResumo"></p></div><div class="acoes"><button class="simples" id="bSalvar">Salvar relatório</button><button class="simples" id="bNovo">Outro arquivo</button></div></div>
+  <div role="tablist" id="abas"><button role="tab" id="a-erros" aria-controls="p-erros">Erros</button><button role="tab" id="a-futuros" aria-controls="p-futuros">Cenários</button><button role="tab" id="a-cob" aria-controls="p-cob">O que conferi</button></div>
+  <div role="tabpanel" id="p-erros" aria-labelledby="a-erros"></div>
+  <div role="tabpanel" id="p-futuros" aria-labelledby="a-futuros" hidden></div>
+  <div role="tabpanel" id="p-cob" aria-labelledby="a-cob" hidden></div>
+ </div>
+</section>
+</body>
+</html>
