@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Microverse • A Nave</title>
+<meta name="theme-color" content="#0c0b33">
+<meta name="description" content="Voe em primeira pessoa por dentro de uma pilha: superposição, emaranhamento, túnel quântico e uma dupla com o seu próprio passado.">
+<link rel="stylesheet" href="nave.css">
+<script defer src="quantico.js"></script>
+<script defer src="mundo.js"></script>
+<script defer src="robo.js"></script>
+<script defer src="cidade.js"></script>
+<script defer src="nave.js"></script>
+</head>
+<body class="inicio">
+<canvas id="tela" aria-label="Interior da pilha visto da cabine da nave"></canvas>
+<div id="tempo" aria-hidden="true"></div>
+
+<div id="marcas" aria-hidden="true">
+ <div id="mira"></div>
+ <div id="alvo"><b></b><span></span></div>
+ <div id="seta"><i></i></div>
+</div>
+
+<div id="cabine" aria-hidden="true">
+ <svg viewBox="0 0 1600 900" preserveAspectRatio="none">
+  <path class="casco" d="M0 0H1600V46Q800 4 0 46Z"/>
+  <path class="casco" d="M0 0H72L250 700 210 900H0ZM1600 0H1528L1350 700 1390 900H1600Z"/>
+  <path class="luz" d="M74 40 250 700M1526 40 1350 700M60 44Q800 6 1540 44"/>
+ </svg>
+</div>
+
+<div id="clarao" aria-hidden="true"></div>
+<div id="holo" aria-hidden="true" hidden><b id="hTit"></b><canvas id="hTela" width="320" height="200"></canvas><span id="hTxt"></span></div>
+
+<div id="painel">
+ <section id="gps" aria-label="GPS"><canvas id="mapa" width="300" height="190"></canvas><div><b id="gNome"></b><span id="gDist"></span><em id="gDica"></em></div></section>
+ <section id="centro">
+  <div class="mostrador"><b id="vel">0</b><span>velocidade</span></div>
+  <div class="mostrador fita"><div id="fita"><i></i></div><span id="fitaTxt">tempo guardado</span></div>
+  <div class="mostrador"><b id="carga">--</b><span id="cargaTxt">energia da cidade</span></div>
+ </section>
+ <section id="radio" aria-live="polite"><svg viewBox="0 0 80 80" id="rosto"></svg><div><b id="quem"></b><span id="fala"></span></div></section>
+</div>
+
+<div id="toque">
+ <button id="bVolta" aria-label="Voltar no tempo">⟲<small>Voltar</small></button>
+ <button id="bOlhar" aria-label="Olhar: decide onde está">◉<small>Olhar</small></button>
+ <button id="bFreio" aria-label="Frear">▼<small>Frear</small></button>
+ <button id="bTurbo" aria-label="Turbo">▲<small>Turbo</small></button>
+ <div id="manche"><i></i></div>
+</div>
+
+<nav id="botoes">
+ <button id="bSom" title="Som (M)">Som</button>
+ <button id="bCheia" title="Tela cheia (F)">Tela cheia</button>
+ <button id="bPausa" title="Pausar (Esc)">Pausar</button>
+</nav>
+
+<div id="salto"><div class="tunel"></div><h2 id="sTit"></h2><p id="sSub"></p></div>
+
+<main id="capa">
+ <h1>Microverse<em>A nave</em></h1>
+ <p>O tempo entrou em greve.<br>Entre na pilha e pilote até o polo positivo.</p>
+ <button class="grande" id="comecar">Assumir a nave</button>
+ <p class="teclas">Mouse ou setas pilotam · <b>Clique</b> ou <b>E</b> olha · <b>R</b> volta no tempo · <b>Espaço</b> turbo · <b>Shift</b> freio</p>
+ <div class="pilhas"></div>
+</main>
+
+<dialog id="pausa">
+ <h2>Um minuto…</h2>
+ <ul>
+  <li><b>Pilotar:</b> mouse, setas ou A W S D. No celular, arraste o dedo.</li>
+  <li><b>Voltar no tempo:</b> segure R (ou o botão direito do mouse) por até 12 segundos.</li>
+  <li><b>Eco:</b> ao soltar, a nave que você era repete tudo o que fez.</li>
+  <li><b>Olhar:</b> clique (ou E) para decidir onde está o que aparece em dois lugares.</li>
+  <li><b>GPS:</b> siga as setas no espaço até o próximo ponto.</li>
+ </ul>
+ <details>
+  <summary>Caderno quântico</summary>
+  <p>As contas daqui são as da física de verdade, feitas enquanto você joga:</p>
+  <ul>
+   <li><b>Superposição:</b> o objeto está nos dois lugares, com uma chance em cada. Olhar escolhe um.</li>
+   <li><b>Emaranhamento:</b> três objetos dividem um estado só. Olhou um, os outros se definem na hora.</li>
+   <li><b>Túnel:</b> a nave é uma onda, e parte da onda passa pela parede. A chance vem da equação de Schrödinger.</li>
+   <li><b>Parede dupla:</b> numa velocidade certa as ondas se somam e a parede quase some. Mais rápido piora.</li>
+   <li><b>Duas fendas:</b> sem ninguém olhar, a nave passa pelas duas e a onda forma faixas. Olhou, as faixas somem.</li>
+   <li><b>Portas H, X, Z, S e T:</b> as mesmas dos computadores quânticos. O caminho que você voa é o programa.</li>
+   <li><b>Busca de Grover:</b> duas passadas levam a chave certa de 12,5% para 94,5%. A terceira derruba para 33%.</li>
+  </ul>
+  <p>A nave rosa e os aros rosa mostram o resultado que não saiu. Se esse outro ramo existe de verdade, os físicos ainda discutem.</p>
+  <p>O que é invenção: encontrar o seu próprio passado. Isso a física ainda não permite.</p>
+  <p id="contas"></p>
+ </details>
+ <label for="energia">Energia da cidade <b id="eVal"></b></label>
+ <input type="range" id="energia" min="3" max="100" step="1">
+ <label for="efeitos">Efeitos de movimento (túnel, tremor e clarões) <input type="checkbox" id="efeitos"></label>
+ <button class="simples" id="eReal">Usar a bateria deste aparelho</button>
+ <button class="grande" id="seguir">Continuar</button>
+ <p class="rotulo">Ir para outra pilha</p>
+ <div class="pilhas"></div>
+ <button class="simples" id="recomecar">Recomeçar da primeira pilha</button>
+</dialog>
+</body>
+</html>
